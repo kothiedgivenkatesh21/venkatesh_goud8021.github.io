@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Venky — QA Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f4f0;
+      color: #1a2340;
+    }
+
+    /* ── Gold accent lines ── */
+    .gold-line { height: 3px; background: #c9a84c; }
+
+    /* ── Top navigation bar ── */
+    .topbar {
+      background: #1a2340;
+      padding: 10px 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-logo {
+      font-family: 'Playfair Display', serif;
+      color: #c9a84c;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+    .topbar-links { display: flex; gap: 1.5rem; }
+    .topbar-links a {
+      font-size: 11px;
+      color: #8899bb;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .topbar-links a:hover { color: #c9a84c; }
+
+    /* ── Hero ── */
+    .hero { background: #1a2340; padding: 3rem 2rem 0; }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #2a3a60;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 1.2rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #c9a84c;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .badge span { font-size: 11px; color: #c9a84c; letter-spacing: 1px; }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #8899bb;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: #c9a84c; }
+    .hero-desc {
+      font-size: 13px;
+      color: #8899bb;
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .btn-gold {
+      background: #c9a84c;
+      color: #1a2340;
+      border: none;
+      padding: 10px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gold:hover { opacity: 0.88; }
+    .btn-ghost {
+      background: transparent;
+      color: #c9a84c;
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 10px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: #c9a84c; background: rgba(201,168,76,0.07); }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero-meta span { font-size: 11px; color: #5a6e96; }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-bottom: 2rem;
+    }
+    .avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      border: 2px solid rgba(201,168,76,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #c9a84c;
+      margin-bottom: 6px;
+    }
+    .avatar-sub { font-size: 11px; color: #5a6e96; text-align: center; }
+    .avatar-sub2 { font-size: 11px; color: #c9a84c; text-align: center; margin-top: 2px; }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #162035;
+    }
+    .stat {
+      padding: 1rem;
+      text-align: center;
+      border-right: 1px solid #1a2a45;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #c9a84c;
+      display: block;
+    }
+    .stat-l {
+      font-size: 10px;
+      color: #5a6e96;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* ── Body ── */
+    .body { padding: 0 2rem; max-width: 900px; margin: 0 auto; }
+
+    .sec { padding: 2rem 0; border-bottom: 1px solid #ddd8cc; }
+    .sec:last-child { border-bottom: none; }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+    .sec-label-line { width: 28px; height: 2px; background: #c9a84c; border-radius: 1px; }
+    .sec-label span {
+      font-size: 10px;
+      font-weight: 600;
+      color: #c9a84c;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Skills */
+    .skill-group { margin-bottom: 1rem; }
+    .skill-group-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8899bb;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-main {
+      font-size: 11px;
+      padding: 4px 12px;
+      background: #1a2340;
+      color: #c9a84c;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .tag-mid {
+      font-size: 11px;
+      padding: 4px 12px;
+      background: #f0ece0;
+      color: #4a5a80;
+      border: 1px solid #ddd8cc;
+      border-radius: 3px;
+    }
+    .tag-tool {
+      font-size: 11px;
+      padding: 4px 12px;
+      background: #fff;
+      color: #6a7a9a;
+      border: 1px solid #e0dbd0;
+      border-radius: 3px;
+    }
+
+    /* Projects */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .proj-card {
+      background: #fff;
+      border: 1px solid #e0dbd0;
+      border-radius: 6px;
+      padding: 1.3rem;
+      border-top: 3px solid #c9a84c;
+    }
+    .proj-num { font-size: 10px; color: #c9a84c; letter-spacing: 2px; font-weight: 600; margin-bottom: 6px; }
+    .proj-title { font-size: 14px; font-weight: 600; color: #1a2340; margin-bottom: 5px; }
+    .proj-desc { font-size: 12px; color: #7a8aa8; line-height: 1.65; margin-bottom: 10px; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      background: #f0ece0;
+      color: #6a7a9a;
+      border: 1px solid #ddd8cc;
+      border-radius: 2px;
+    }
+
+    /* Experience / Internship */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.2rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #ede8de;
+      align-items: start;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-date { font-size: 10px; color: #a0925a; font-weight: 600; letter-spacing: 1px; line-height: 1.5; }
+    .exp-role { font-size: 14px; font-weight: 600; color: #1a2340; margin-bottom: 2px; }
+    .exp-co { font-size: 12px; color: #c9a84c; font-weight: 500; margin-bottom: 5px; }
+    .exp-desc { font-size: 12px; color: #7a8aa8; line-height: 1.6; }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .edu-card {
+      background: #fff;
+      border: 1px solid #e0dbd0;
+      border-radius: 6px;
+      padding: 1.1rem;
+      border-left: 3px solid #c9a84c;
+    }
+    .edu-deg { font-size: 13px; font-weight: 600; color: #1a2340; margin-bottom: 2px; }
+    .edu-inst { font-size: 11px; color: #c9a84c; font-weight: 500; margin-bottom: 3px; }
+    .edu-score { font-size: 11px; color: #8899bb; }
+    .edu-yr { font-size: 10px; color: #b0a070; margin-top: 3px; font-weight: 600; }
+
+    /* Achievements */
+    .ach-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ach-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e0dbd0;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .ach-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #c9a84c;
+      flex-shrink: 0;
+    }
+    .ach-title { font-size: 13px; font-weight: 600; color: #1a2340; margin-bottom: 1px; }
+    .ach-sub { font-size: 11px; color: #8899bb; }
+
+    /* Contact */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+    .clink {
+      font-size: 11px;
+      color: #5a6e96;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border: 1px solid #ddd8cc;
+      border-radius: 5px;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .clink:hover { border-color: #c9a84c; color: #c9a84c; }
+
+    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Footer */
+    .footer {
+      background: #1a2340;
+      padding: 0.9rem 2rem;
+      text-align: center;
+      font-size: 10px;
+      color: #3a4e70;
+      letter-spacing: 1px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gold-line"></div>
+
+  <nav class="topbar">
+    <span class="topbar-logo">Kothiedgi Venkatesh</span>
+    <div class="topbar-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Open to QA / Testing Roles</span>
+        </div>
+        <p class="hero-sub">Quality Assurance Engineer</p>
+        <h1>Ensuring Quality,<br>Building <span>Confidence.</span></h1>
+        <p class="hero-desc">
+          Motivated B.Tech graduate with strong foundations in Manual &amp; Automation Testing.
+          Skilled in test case writing, bug reporting, Selenium WebDriver, and Java —
+          committed to delivering defect-free software.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-gold" href="mailto:venkateshgoud8021@gmail.com">Hire Me</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/venkatesh-goud-078224334" target="_blank">LinkedIn Profile</a>
+        </div>
+        <div class="hero-meta">
+          <span>&#128205; Hyderabad, Telangana</span>
+          <span>&#9993; venkateshgoud8021@gmail.com</span>
+          <span>&#128222; +91 93468 28242</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="avatar">KV</div>
+        <span class="avatar-sub">B.Tech CSE · 2025</span>
+        <span class="avatar-sub2">JNTUH Graduate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><span class="stat-n">B.Tech</span><span class="stat-l">Degree</span></div>
+    <div class="stat"><span class="stat-n">2</span><span class="stat-l">Projects</span></div>
+    <div class="stat"><span class="stat-n">NCC</span><span class="stat-l">A · B · C Certs</span></div>
+    <div class="stat"><span class="stat-n">BSNL</span><span class="stat-l">Internship</span></div>
+  </div>
+
+  <div class="body">
+
+    <!-- SKILLS -->
+    <div class="sec" id="skills">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Technical Skills</span></div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Manual Testing</div>
+        <div class="tags">
+          <span class="tag-main">Test Case Writing</span>
+          <span class="tag-main">Test Scenarios</span>
+          <span class="tag-main">Bug Reporting</span>
+          <span class="tag-main">Regression Testing</span>
+          <span class="tag-main">Smoke Testing</span>
+          <span class="tag-main">Sanity Testing</span>
+          <span class="tag-main">SDLC</span>
+          <span class="tag-main">STLC</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Automation Testing</div>
+        <div class="tags">
+          <span class="tag-mid">Selenium WebDriver</span>
+          <span class="tag-mid">Java</span>
+          <span class="tag-mid">SQL</span>
+          <span class="tag-mid">HTML and CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tools &amp; Technologies</div>
+        <div class="tags">
+          <span class="tag-tool">JIRA</span>
+          <span class="tag-tool">Git</span>
+          <span class="tag-tool">Eclipse IDE</span>
+          <span class="tag-tool">SQL</span>
+          <span class="tag-tool">HTML / CSS</span>
+          <span class="tag-tool">YOLOv8</span>
+          <span class="tag-tool">OpenCV</span>
+          <span class="tag-tool">TensorFlow.js</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="sec" id="projects">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Projects</span></div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num">PROJECT 01</div>
+          <div class="proj-title">Object Detection — Vehicle Dashcam</div>
+          <div class="proj-desc">Real-time detection system using YOLOv8 to identify vehicles, pedestrians and traffic signs from dashcam footage for enhanced driver safety.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">YOLOv8</span>
+            <span class="proj-tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-num">PROJECT 02</div>
+          <div class="proj-title">SportsFlex — E-Commerce Web App</div>
+          <div class="proj-desc">Sports e-commerce platform with integrated object detection for product recognition using TensorFlow.js and a responsive UI.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">HTML / CSS</span>
+            <span class="proj-tag">TensorFlow.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERNSHIP -->
+    <div class="sec" id="experience">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Internship Experience</span></div>
+      <div class="exp-item">
+        <span class="exp-date">AUG 2025<br>2 Weeks</span>
+        <div>
+          <div class="exp-role">Networking &amp; IP Technologies Intern</div>
+          <div class="exp-co">BSNL — RTTC Hyderabad (Govt. of India)</div>
+          <div class="exp-desc">
+            Completed an intensive online internship focused on practical networking concepts
+            and IP technologies under a government enterprise.
+            Certificate No: RHYTMNB1828-2025-9032007
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="sec" id="education">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Education</span></div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-deg">B.Tech — Computer Science</div>
+          <div class="edu-inst">Aurora's Sci. &amp; Tech. Institute</div>
+          <div class="edu-score">CGPA: 6.0 &nbsp;|&nbsp; Affiliated JNTUH</div>
+          <div class="edu-yr">2021 — 2025</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">Intermediate (MPC)</div>
+          <div class="edu-inst">Sri Akash Junior College</div>
+          <div class="edu-score">55%</div>
+          <div class="edu-yr">2019 — 2021</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">SSC — 10th Standard</div>
+          <div class="edu-inst">Ambedkar High School</div>
+          <div class="edu-score">CGPA: 6.7</div>
+          <div class="edu-yr">2019</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="sec">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Achievements</span></div>
+      <div class="ach-row">
+        <div class="ach-card">
+          <div class="ach-icon">&#127942;</div>
+          <div>
+            <div class="ach-title">NCC — A, B &amp; C Certificates</div>
+            <div class="ach-sub">National Cadet Corps — all 3 levels completed</div>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon">&#127891;</div>
+          <div>
+            <div class="ach-title">BSNL Internship Certificate</div>
+            <div class="ach-sub">Networking &amp; IP Technologies — Aug 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="sec">
+      <div class="sec-label"><div class="sec-label-line"></div><span>Get in Touch</span></div>
+      <div class="contact-links">
+        <a class="clink" href="mailto:venkateshgoud8021@gmail.com">&#9993; venkateshgoud8021@gmail.com</a>
+        <a class="clink" href="tel:+919346828242">&#128222; +91 93468 28242</a>
+        <a class="clink" href="https://www.linkedin.com/in/venkatesh-goud-078224334" target="_blank">&#128101; LinkedIn Profile</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 Kothiedgi Venkatesh &nbsp;&middot;&nbsp; Quality Assurance Engineer &nbsp;&middot;&nbsp; Hyderabad, India
+  </footer>
+  <div class="gold-line"></div>
+
+</body>
+</html>
